@@ -15,7 +15,7 @@ import {
 import { rateLimit, resetRateLimit } from "@/lib/rate-limit";
 import { emailLayout, escapeHtml, sendEmail } from "@/lib/email";
 import { getSiteSettings } from "@/lib/queries";
-import { optional } from "@/lib/env";
+import { siteUrl } from "@/lib/env";
 import {
   forgotPasswordSchema,
   loginSchema,
@@ -244,8 +244,7 @@ export async function forgotPasswordAction(
   await user.save();
 
   const settings = await getSiteSettings();
-  const siteUrl = optional("NEXT_PUBLIC_SITE_URL", "http://localhost:3000");
-  const link = `${siteUrl}/reset-password/${rawToken}`;
+  const link = `${siteUrl()}/reset-password/${rawToken}`;
 
   await sendEmail({
     to: user.email,

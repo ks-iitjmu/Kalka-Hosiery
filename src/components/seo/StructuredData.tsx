@@ -1,4 +1,4 @@
-import { optional } from "@/lib/env";
+import { siteUrl } from "@/lib/env";
 import type { ProductDetail, SettingsData } from "@/lib/queries";
 
 /**
@@ -26,10 +26,7 @@ export function ProductJsonLd({
   product: ProductDetail;
   settings: SettingsData;
 }) {
-  const base = optional("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  );
+  const base = siteUrl();
 
   const inStock = product.variants.some((variant) => variant.stock > 0);
   const prices = product.variants.map((variant) => variant.price);
@@ -66,10 +63,7 @@ export function BreadcrumbJsonLd({
 }: {
   trail: { name: string; path: string }[];
 }) {
-  const base = optional("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  );
+  const base = siteUrl();
 
   return (
     <Script
@@ -92,10 +86,7 @@ export function BreadcrumbJsonLd({
  * thing that puts a business in local search and on Maps.
  */
 export function LocalBusinessJsonLd({ settings }: { settings: SettingsData }) {
-  const base = optional("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  );
+  const base = siteUrl();
 
   return (
     <Script

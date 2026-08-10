@@ -6,7 +6,7 @@ import type { IOrder } from "@/models/Order";
 import { emailLayout, escapeHtml, sendEmail } from "./email";
 import { getSiteSettings } from "./queries";
 import { formatPrice } from "./utils";
-import { optional } from "./env";
+import { siteUrl } from "./env";
 
 /**
  * Order confirmation email. Failing to send must never fail the order — the
@@ -23,8 +23,7 @@ export async function sendOrderConfirmation(order: IOrder): Promise<void> {
 
     if (!customer?.email) return;
 
-    const siteUrl = optional("NEXT_PUBLIC_SITE_URL", "http://localhost:3000");
-    const orderUrl = `${siteUrl}/order/${order.orderNumber}`;
+    const orderUrl = `${siteUrl()}/order/${order.orderNumber}`;
 
     const itemLines = order.items
       .map(

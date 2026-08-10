@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { getSiteSettings } from "@/lib/queries";
-import { optional } from "@/lib/env";
+import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -25,10 +25,8 @@ const inter = Inter({
  */
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const siteUrl = optional("NEXT_PUBLIC_SITE_URL", "http://localhost:3000");
-
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(siteUrl()),
     title: {
       default: `${settings.businessName} — ${settings.tagline}`,
       template: `%s · ${settings.businessName}`,

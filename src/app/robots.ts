@@ -1,11 +1,8 @@
 import type { MetadataRoute } from "next";
-import { optional } from "@/lib/env";
+import { siteUrl } from "@/lib/env";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = optional("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  );
+  const base = siteUrl();
 
   return {
     rules: {

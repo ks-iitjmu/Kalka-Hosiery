@@ -1,16 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getAllProductSlugs, getCategories } from "@/lib/queries";
-import { optional } from "@/lib/env";
+import { siteUrl } from "@/lib/env";
 
 /**
  * Generated from the database, so a product added in the admin panel appears
  * in the sitemap without a deploy.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = optional("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  );
+  const base = siteUrl();
 
   const [slugs, categories] = await Promise.all([
     getAllProductSlugs(),
