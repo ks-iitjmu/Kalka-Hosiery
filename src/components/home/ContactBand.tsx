@@ -12,8 +12,16 @@ export function ContactBand({ settings }: { settings: SettingsData }) {
     <section
       id="contact"
       // scroll-mt keeps the fixed header off the heading when jumped to by hash
-      className="scroll-mt-24 border-t border-line py-28 sm:py-36"
+      className="relative isolate scroll-mt-24 overflow-hidden border-t border-line py-28 sm:py-36"
     >
+      {/* The hero's windowpane check, mirrored into the opposite corner so the
+          texture bookends the page rather than appearing once and looking
+          accidental. */}
+      <div
+        aria-hidden
+        className="weave absolute inset-0 -z-10 [--weave-x:86%] [--weave-y:82%]"
+      />
+
       <Container size="wide">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>

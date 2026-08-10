@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { CartCount } from "./CartCount";
+import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -108,6 +109,8 @@ export function Header({
                 Admin
               </Link>
             )}
+
+            <ThemeToggle className="relative p-2.5 text-ivory/80 transition-colors duration-300 hover:text-gold" />
 
             <IconLink href="/products" label="Search products">
               <Search className="size-4.5" />

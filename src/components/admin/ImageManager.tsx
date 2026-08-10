@@ -170,7 +170,7 @@ export function ImageManager({
             ref={urlInput}
             type="url"
             placeholder="https://…"
-            className="min-w-60 flex-1 border border-line bg-ink/60 px-3 py-2 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
+            className="min-w-60 flex-1 border border-line bg-field px-3 py-2 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
           />
           <AdminButton type="button" variant="secondary" onClick={addUrl}>
             Add

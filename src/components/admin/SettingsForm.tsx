@@ -478,7 +478,7 @@ function Text({
         defaultValue={defaultValue}
         placeholder={placeholder}
         required={required}
-        className="w-full border border-line bg-ink/60 px-3 py-2.5 text-sm text-ivory placeholder:text-slate/40 focus:border-gold focus:outline-none"
+        className="w-full border border-line bg-field px-3 py-2.5 text-sm text-ivory placeholder:text-slate/40 focus:border-gold focus:outline-none"
       />
       {error ? (
         <p className="mt-1.5 text-xs text-danger">{error}</p>
@@ -517,7 +517,7 @@ function TextArea({
         name={name}
         rows={rows}
         defaultValue={defaultValue}
-        className="w-full border border-line bg-ink/60 px-3 py-2.5 text-sm leading-relaxed text-ivory focus:border-gold focus:outline-none"
+        className="w-full border border-line bg-field px-3 py-2.5 text-sm leading-relaxed text-ivory focus:border-gold focus:outline-none"
       />
       {error ? (
         <p className="mt-1.5 text-xs text-danger">{error}</p>

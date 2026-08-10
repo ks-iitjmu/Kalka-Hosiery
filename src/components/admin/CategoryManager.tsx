@@ -347,7 +347,7 @@ function Text({
         defaultValue={onChange ? undefined : defaultValue}
         onChange={onChange ? (event) => onChange(event.target.value) : undefined}
         required={required}
-        className="w-full border border-line bg-ink/60 px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+        className="w-full border border-line bg-field px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
       />
       {error && <p className="mt-1.5 text-xs text-danger">{error}</p>}
     </div>

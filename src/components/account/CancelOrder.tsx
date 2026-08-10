@@ -88,7 +88,7 @@ export function CancelOrder({
         name="reason"
         maxLength={300}
         placeholder="Ordered the wrong size…"
-        className="w-full border border-line bg-ink/60 px-4 py-3 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
+        className="w-full border border-line bg-field px-4 py-3 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
       />
       <p className="mt-2 text-xs text-slate/70">
         It helps us improve — but you don&rsquo;t have to give one.

@@ -19,10 +19,12 @@ export function Hero({ settings }: { settings: SettingsData }) {
 
   return (
     <section className="relative isolate overflow-hidden bg-ink pt-32 pb-24 sm:pt-40 sm:pb-28 lg:flex lg:min-h-screen lg:items-center lg:py-0">
-      {/* One soft pool of gold, low and to the left, well away from the type */}
+      {/* One background layer: a dissolving windowpane check in the top-left,
+          well away from the type. It fades in rather than appearing with the
+          first paint, so the hero settles rather than arriving all at once. */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_40rem_at_8%_92%,rgba(201,162,39,0.10),transparent_70%)]"
+        className="weave absolute inset-0 -z-10 animate-[fade-up_1.4s_0.2s_both] [--weave-x:14%] [--weave-y:18%]"
       />
 
       <Container size="wide" className="relative">

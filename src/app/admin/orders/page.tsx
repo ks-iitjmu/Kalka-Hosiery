@@ -120,7 +120,7 @@ export default async function AdminOrdersPage() {
                     <select
                       name="status"
                       defaultValue={order.status}
-                      className="w-full border border-line bg-ink/60 px-2 py-1.5 text-xs text-ivory focus:border-gold focus:outline-none"
+                      className="w-full border border-line bg-field px-2 py-1.5 text-xs text-ivory focus:border-gold focus:outline-none"
                     >
                       {ORDER_STATUSES.map((status) => (
                         <option key={status} value={status} className="bg-ink">

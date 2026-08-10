@@ -37,15 +37,15 @@ export function CategoryTiles({
                   <div className="absolute inset-0 bg-surface" />
                 )}
 
-                <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/45 to-transparent transition-opacity duration-500 group-hover:from-ink/95" />
+                <div className="absolute inset-0 bg-linear-to-t from-scrim via-scrim/45 to-transparent transition-opacity duration-500 group-hover:from-scrim/95" />
 
                 <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8">
-                  <h3 className="flex items-center gap-2 font-display text-2xl text-ivory transition-colors duration-300 group-hover:text-gold sm:text-3xl">
+                  <h3 className="flex items-center gap-2 font-display text-2xl text-on-scrim transition-colors duration-300 group-hover:text-gold-light sm:text-3xl">
                     {category.name}
                     <ArrowUpRight className="size-5 -translate-x-1 opacity-0 transition-all duration-400 group-hover:translate-x-0 group-hover:opacity-100" />
                   </h3>
                   {category.description && (
-                    <p className="mt-2 text-sm text-ivory/65">
+                    <p className="mt-2 text-sm text-on-scrim/70">
                       {category.description}
                     </p>
                   )}

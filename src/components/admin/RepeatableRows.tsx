@@ -137,7 +137,7 @@ export function RepeatableRows({
                       onChange={(event) =>
                         update(index, field.name, event.target.value)
                       }
-                      className="w-full border border-line bg-ink/60 px-3 py-2 text-sm leading-relaxed text-ivory placeholder:text-slate/40 focus:border-gold focus:outline-none"
+                      className="w-full border border-line bg-field px-3 py-2 text-sm leading-relaxed text-ivory placeholder:text-slate/40 focus:border-gold focus:outline-none"
                     />
                   ) : field.type === "select" ? (
                     <select
@@ -145,7 +145,7 @@ export function RepeatableRows({
                       onChange={(event) =>
                         update(index, field.name, event.target.value)
                       }
-                      className="w-full border border-line bg-ink/60 px-3 py-2 text-sm text-ivory focus:border-gold focus:outline-none"
+                      className="w-full border border-line bg-field px-3 py-2 text-sm text-ivory focus:border-gold focus:outline-none"
                     >
                       {field.options?.map((option) => (
                         <option
@@ -164,7 +164,7 @@ export function RepeatableRows({
                       onChange={(event) =>
                         update(index, field.name, event.target.value)
                       }
-                      className="w-full border border-line bg-ink/60 px-3 py-2 text-sm text-ivory placeholder:text-slate/40 focus:border-gold focus:outline-none"
+                      className="w-full border border-line bg-field px-3 py-2 text-sm text-ivory placeholder:text-slate/40 focus:border-gold focus:outline-none"
                     />
                   )}
 

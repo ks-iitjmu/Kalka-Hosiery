@@ -29,6 +29,19 @@ declare global {
   }
 }
 
+/**
+ * The gold of whichever theme is on screen, as a hex string.
+ *
+ * Falls back to the dark theme's gold if the variable can't be read, so the
+ * payment window is never handed an empty string.
+ */
+function currentGold(): string {
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue("--c-gold")
+    .trim();
+  return value || "#c9a227";
+}
+
 export function CheckoutView({
   addresses,
   customerName,
@@ -116,7 +129,11 @@ export function CheckoutView({
           email: started.customer.email,
           contact: started.customer.phone,
         },
-        theme: { color: "#c9a227" },
+        // Razorpay renders its own window and only accepts a hex string, so the
+        // token has to be resolved to a value here rather than passed as
+        // var(--c-gold). Reading it at click time picks up whichever theme the
+        // customer is actually looking at.
+        theme: { color: currentGold() },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;

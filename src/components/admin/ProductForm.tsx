@@ -97,7 +97,7 @@ export function ProductForm({
               name="description"
               rows={8}
               defaultValue={product?.description}
-              className="w-full border border-line bg-ink/60 px-3 py-2.5 text-sm leading-relaxed text-ivory focus:border-gold focus:outline-none"
+              className="w-full border border-line bg-field px-3 py-2.5 text-sm leading-relaxed text-ivory focus:border-gold focus:outline-none"
               required
             />
             <p className="mt-1.5 text-xs text-slate">
@@ -122,7 +122,7 @@ export function ProductForm({
               id="category"
               name="category"
               defaultValue={product?.category ?? ""}
-              className="w-full border border-line bg-ink/60 px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+              className="w-full border border-line bg-field px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
               required
             >
               <option value="" disabled>
@@ -245,7 +245,7 @@ function TextField({
           defaultValue={onChange ? undefined : defaultValue}
           onChange={onChange ? (event) => onChange(event.target.value) : undefined}
           required={required}
-          className="w-full border border-line bg-ink/60 px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+          className="w-full border border-line bg-field px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
         />
       </div>
       {error ? (

@@ -48,6 +48,11 @@ export function VariantEditor({
   const [pickedSizes, setPickedSizes] = useState<string[]>([]);
   const [pickedColors, setPickedColors] = useState<typeof PRESET_COLORS>([]);
   const [customSize, setCustomSize] = useState("");
+  const [newColorName, setNewColorName] = useState("");
+  // A mid oatmeal, so the picker opens somewhere plausible for knitwear rather
+  // than on pure black.
+  const [newColorHex, setNewColorHex] = useState("#9C8F7A");
+  const [colorError, setColorError] = useState<string | null>(null);
   const [basePrice, setBasePrice] = useState("");
   const [baseMrp, setBaseMrp] = useState("");
   const [baseStock, setBaseStock] = useState("10");
@@ -59,6 +64,34 @@ export function VariantEditor({
         i === index ? { ...variant, ...patch } : variant,
       ),
     );
+  }
+
+  /**
+   * Adds a colour the shop doesn't stock yet and selects it straight away.
+   *
+   * Custom colours live in `pickedColors` rather than a separate list, exactly
+   * as custom sizes live in `pickedSizes` — one source of truth for what the
+   * grid will be built from, and removing one is the same click as
+   * deselecting a preset.
+   */
+  function addCustomColor() {
+    const name = newColorName.trim();
+    if (!name) {
+      setColorError("Give the colour a name — customers see this.");
+      return;
+    }
+
+    const taken = [...PRESET_COLORS, ...pickedColors].some(
+      (color) => color.name.toLowerCase() === name.toLowerCase(),
+    );
+    if (taken) {
+      setColorError(`"${name}" is already in the list.`);
+      return;
+    }
+
+    setPickedColors((current) => [...current, { name, hex: newColorHex }]);
+    setNewColorName("");
+    setColorError(null);
   }
 
   function generate() {
@@ -167,7 +200,7 @@ export function VariantEditor({
                 value={customSize}
                 onChange={(event) => setCustomSize(event.target.value)}
                 placeholder="Other size, e.g. 4-5Y or Free Size"
-                className="min-w-52 flex-1 border border-line bg-ink/60 px-3 py-2 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
+                className="min-w-52 flex-1 border border-line bg-field px-3 py-2 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
               />
               <AdminButton
                 type="button"
@@ -215,7 +248,87 @@ export function VariantEditor({
                   </button>
                 );
               })}
+
+              {/* Colours added by hand, shown after the presets and always
+                  selected — clicking one removes it, the same as a custom
+                  size. */}
+              {pickedColors
+                .filter(
+                  (color) =>
+                    !PRESET_COLORS.some((preset) => preset.name === color.name),
+                )
+                .map((color) => (
+                  <button
+                    key={color.name}
+                    type="button"
+                    onClick={() =>
+                      setPickedColors((current) =>
+                        current.filter((c) => c.name !== color.name),
+                      )
+                    }
+                    className="flex items-center gap-2 border border-gold px-3 py-2 text-sm text-gold transition-colors"
+                  >
+                    <span
+                      className="size-4 rounded-full border border-ink/40"
+                      style={{ backgroundColor: color.hex }}
+                    />
+                    {color.name}
+                  </button>
+                ))}
             </div>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              <input
+                value={newColorName}
+                onChange={(event) => {
+                  setNewColorName(event.target.value);
+                  setColorError(null);
+                }}
+                onKeyDown={(event) => {
+                  // Enter would otherwise submit the whole product form
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    addCustomColor();
+                  }
+                }}
+                placeholder="Other colour, e.g. Rust"
+                // Matches the server's limit, so an over-long name is stopped
+                // here rather than after the whole product is filled in
+                maxLength={40}
+                className="min-w-52 flex-1 border border-line bg-field px-3 py-2 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
+              />
+
+              <label className="flex items-center gap-2 border border-line bg-field px-2.5 py-2 text-sm">
+                <input
+                  type="color"
+                  value={newColorHex}
+                  onChange={(event) => setNewColorHex(event.target.value)}
+                  aria-label="Pick the colour"
+                  className="size-6 cursor-pointer border-0 bg-transparent p-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border [&::-webkit-color-swatch]:border-line"
+                />
+                <span className="font-mono text-xs uppercase text-slate">
+                  {newColorHex}
+                </span>
+              </label>
+
+              <AdminButton
+                type="button"
+                variant="secondary"
+                onClick={addCustomColor}
+              >
+                <Plus className="size-4" />
+                Add colour
+              </AdminButton>
+            </div>
+
+            {colorError ? (
+              <p className="mt-2 text-xs text-danger">{colorError}</p>
+            ) : (
+              <p className="mt-2 text-xs leading-relaxed text-slate">
+                Pick the swatch as close to the wool as you can — it is what
+                customers see next to the size on the product page.
+              </p>
+            )}
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-4">
@@ -244,7 +357,7 @@ export function VariantEditor({
                   setSkuPrefix(event.target.value.toUpperCase())
                 }
                 placeholder="CBC"
-                className="w-full border border-line bg-ink/60 px-3 py-2 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
+                className="w-full border border-line bg-field px-3 py-2 text-sm text-ivory placeholder:text-slate/50 focus:border-gold focus:outline-none"
               />
             </div>
           </div>
@@ -424,7 +537,7 @@ function NumberInput({
         min={0}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full border border-line bg-ink/60 px-3 py-2 text-sm text-ivory focus:border-gold focus:outline-none"
+        className="w-full border border-line bg-field px-3 py-2 text-sm text-ivory focus:border-gold focus:outline-none"
       />
     </div>
   );

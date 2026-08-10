@@ -80,7 +80,7 @@ function Field({
   required?: boolean;
 }) {
   const shared = cn(
-    "w-full border bg-ink/60 px-4 py-3 text-sm text-ivory placeholder:text-slate/50",
+    "w-full border bg-field px-4 py-3 text-sm text-ivory placeholder:text-slate/50",
     "transition-colors duration-300 focus:border-gold focus:outline-none",
     error ? "border-danger" : "border-line",
   );
